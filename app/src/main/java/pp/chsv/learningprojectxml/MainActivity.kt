@@ -1,11 +1,12 @@
 package pp.chsv.learningprojectxml
 
 import android.os.Bundle
-import android.os.PersistableBundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 import pp.chsv.learningprojectxml.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
@@ -44,9 +45,23 @@ class MainActivity : AppCompatActivity() {
                 WindowInsetsCompat.Type.statusBars()
             ).top
 
-            view.setPadding(0, topInset, 0, 0)
+            view.setPadding(16, topInset, 16, 16)
 
             insets
+        }
+
+        binding.buttonSearch.setOnClickListener {
+            val messageID = binding.editTextMessageId.text.toString()
+
+            lifecycleScope.launch {
+                val message = placeholderService.getPostByID(messageID)
+
+                binding.textViewUserId.text = message.userId.toString()
+                binding.textViewMessageId.text = message.id.toString()
+                binding.textViewTitle.text = message.title
+                binding.textViewBody.text = message.body
+            }
+
         }
     }
 
