@@ -1,6 +1,7 @@
 package pp.chsv.learningprojectxml
 
 import android.os.Bundle
+import android.view.View
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -54,12 +55,27 @@ class MainActivity : AppCompatActivity() {
             val messageID = binding.editTextMessageId.text.toString()
 
             lifecycleScope.launch {
-                val message = placeholderService.getPostByID(messageID)
+                try {
 
-                binding.textViewUserId.text = message.userId.toString()
-                binding.textViewMessageId.text = message.id.toString()
-                binding.textViewTitle.text = message.title
-                binding.textViewBody.text = message.body
+                    val message = placeholderService.getPostByID(messageID)
+
+                    binding.textViewUserId.text = message.userId.toString()
+                    binding.textViewMessageId.text = message.id.toString()
+                    binding.textViewTitle.text = message.title
+                    binding.textViewBody.text = message.body
+
+                    binding.constraintLayoutResult.visibility = View.VISIBLE
+                    binding.constraintLayoutStatus.visibility = View.INVISIBLE
+
+                } catch (e: Exception) {
+
+                    binding.textViewStatus.text = "Сообщение не найдено"
+                    binding.imageViewStatus.setImageResource(R.drawable.error_24px)
+                    binding.constraintLayoutResult.visibility = View.INVISIBLE
+                    binding.constraintLayoutStatus.visibility = View.VISIBLE
+
+                }
+
             }
 
         }
