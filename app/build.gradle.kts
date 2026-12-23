@@ -41,6 +41,9 @@ dependencies {
     implementation(libs.retrofit)
     implementation(libs.converter.gson)
 
+    // Основная библиотека корутин для Android (подтягивает kotlinx-coroutines-core автоматически)
+     implementation(libs.kotlinx.coroutines.android)
+
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.constraintlayout)
